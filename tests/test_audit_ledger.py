@@ -6,7 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audit_ledger import Episode, gap_probability, make_episode, metrics, predict  # noqa: E402
+from audit_ledger import (  # noqa: E402
+    ORACLE, Episode, Params, decide_with_recollect, fit_em, gap_probability, gap_probability_model, make_episode,
+    metrics, predict, state_posteriors)
 
 DONE = (True, True, True)
 NOT_DONE = (False, False, False)
@@ -54,6 +56,44 @@ class RuleTests(unittest.TestCase):
     def test_unknown_rule(self):
         with self.assertRaises(ValueError):
             predict(ep(DONE, DONE, DONE), "nope")
+
+
+class ModelTests(unittest.TestCase):
+    def test_model_matches_closed_form_when_missingness_is_uninformative(self):
+        for e in (ep(DONE, (False, None, True), DONE), ep(NOT_DONE, DONE, (None, None, False))):
+            self.assertAlmostEqual(gap_probability_model(e, ORACLE), gap_probability(e), places=9)
+
+    def test_posteriors_sum_to_one_and_outage_fields_are_ignored(self):
+        e = ep(DONE, LOST, LOST)
+        post = state_posteriors(e, Params(m_done=0.1, m_skip=0.5))
+        self.assertAlmostEqual(sum(post), 1.0)
+        # In an outage the lost executor/verifier fields say nothing, even under an informative-missingness model.
+        self.assertAlmostEqual(post[2], post[3])
+
+    def test_informative_missingness_raises_suspicion(self):
+        e = ep(DONE, (None, None, True), DONE)
+        self.assertGreater(gap_probability_model(e, Params(m_done=0.1, m_skip=0.6)),
+                           gap_probability_model(e, Params(m_done=0.1, m_skip=0.1)))
+
+    def test_mnar_makes_skipped_roles_lose_more_fields(self):
+        eps = [make_episode(i, 0.2, 0.0, mnar=3.0) for i in range(3000)]
+        lost_skip = [sum(v is None for v in e.logs[e.skipped_role]) for e in eps if e.skipped_role]
+        lost_done = [sum(v is None for v in e.logs[r]) for e in eps for r in e.logs if r != e.skipped_role]
+        self.assertGreater(sum(lost_skip) / len(lost_skip), 2.5 * sum(lost_done) / len(lost_done))
+
+    def test_em_recovers_parameters(self):
+        eps = [make_episode(i, 0.15, 0.1, mnar=3.0) for i in range(1500)]
+        p = fit_em(eps, mnar_aware=True)
+        self.assertAlmostEqual(p.accuracy, 0.9, delta=0.02)
+        self.assertAlmostEqual(p.gap_rate, 0.35, delta=0.05)
+        self.assertAlmostEqual(p.m_skip / p.m_done, 3.0, delta=0.6)
+        tied = fit_em(eps, mnar_aware=False)
+        self.assertEqual(tied.m_done, tied.m_skip)
+
+    def test_recollect_decision_regions(self):
+        self.assertEqual(decide_with_recollect(0.01), "clear")
+        self.assertEqual(decide_with_recollect(0.3), "recollect")
+        self.assertEqual(decide_with_recollect(0.9), "flag")
 
 
 class MetricTests(unittest.TestCase):

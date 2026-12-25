@@ -1,0 +1,1262 @@
+[
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "strict_complete",
+  "recall": 0.820321222774349,
+  "fpr": 0.06384264243178861,
+  "recollect_rate": 0.0,
+  "weighted_cost": 148
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "optimistic_missing",
+  "recall": 0.9501116166074192,
+  "fpr": 0.06951460518865175,
+  "recollect_rate": 0.0,
+  "weighted_cost": 54.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "pessimistic_missing",
+  "recall": 0.9849619851592158,
+  "fpr": 0.163156955221613,
+  "recollect_rate": 0.0,
+  "weighted_cost": 52
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_oracle",
+  "recall": 0.959453330662426,
+  "fpr": 0.0822887573968121,
+  "recollect_rate": 0.0,
+  "weighted_cost": 50.6
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em",
+  "recall": 0.9580740203175985,
+  "fpr": 0.07667993854157741,
+  "recollect_rate": 0.0,
+  "weighted_cost": 50.2
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em_mnar",
+  "recall": 0.9849619851592158,
+  "fpr": 0.1384928976941569,
+  "recollect_rate": 0.0,
+  "weighted_cost": 45.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9849619851592158,
+  "fpr": 0.07183447846496867,
+  "recollect_rate": 0.0525,
+  "weighted_cost": 39.5
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "strict_complete",
+  "recall": 0.7743721203390896,
+  "fpr": 0.06148852428819678,
+  "recollect_rate": 0.0,
+  "weighted_cost": 181.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "optimistic_missing",
+  "recall": 0.8947722521412758,
+  "fpr": 0.06638828627285914,
+  "recollect_rate": 0.0,
+  "weighted_cost": 94.6
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "pessimistic_missing",
+  "recall": 0.9849619851592158,
+  "fpr": 0.24617335448214847,
+  "recollect_rate": 0.0,
+  "weighted_cost": 73
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_oracle",
+  "recall": 0.9636282352835406,
+  "fpr": 0.17237754916820572,
+  "recollect_rate": 0.0,
+  "weighted_cost": 70.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em",
+  "recall": 0.962248924938713,
+  "fpr": 0.16753208909159698,
+  "recollect_rate": 0.0,
+  "weighted_cost": 70.2
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em_mnar",
+  "recall": 0.9741246035508655,
+  "fpr": 0.1875137636074472,
+  "recollect_rate": 0.0,
+  "weighted_cost": 66.2
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9849619851592158,
+  "fpr": 0.0679359587769753,
+  "recollect_rate": 0.129,
+  "weighted_cost": 53.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "strict_complete",
+  "recall": 0.709211406791898,
+  "fpr": 0.053550990163070356,
+  "recollect_rate": 0.0,
+  "weighted_cost": 227.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "optimistic_missing",
+  "recall": 0.8116119933866822,
+  "fpr": 0.058450752147732724,
+  "recollect_rate": 0.0,
+  "weighted_cost": 153.6
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "pessimistic_missing",
+  "recall": 0.99193463984147,
+  "fpr": 0.3734381829438884,
+  "recollect_rate": 0.0,
+  "weighted_cost": 100.2
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_oracle",
+  "recall": 0.973287389853106,
+  "fpr": 0.3123555146697812,
+  "recollect_rate": 0.0,
+  "weighted_cost": 98.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em",
+  "recall": 0.9837837581204311,
+  "fpr": 0.32275459378748544,
+  "recollect_rate": 0.0,
+  "weighted_cost": 93.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em_mnar",
+  "recall": 0.9837837581204311,
+  "fpr": 0.32275459378748544,
+  "recollect_rate": 0.0,
+  "weighted_cost": 93.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.99193463984147,
+  "fpr": 0.05999842465184887,
+  "recollect_rate": 0.249,
+  "weighted_cost": 70.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "strict_complete",
+  "recall": 0.5713452843975969,
+  "fpr": 0.044011706826712994,
+  "recollect_rate": 0.0,
+  "weighted_cost": 328
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "optimistic_missing",
+  "recall": 0.8691386172965594,
+  "fpr": 0.05439190587075979,
+  "recollect_rate": 0.0,
+  "weighted_cost": 110.6
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "pessimistic_missing",
+  "recall": 0.9930664746892303,
+  "fpr": 0.37246043399096895,
+  "recollect_rate": 0.0,
+  "weighted_cost": 98.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_oracle",
+  "recall": 0.9378405161817679,
+  "fpr": 0.11092704186905712,
+  "recollect_rate": 0.0,
+  "weighted_cost": 73.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em",
+  "recall": 0.9295276805261705,
+  "fpr": 0.08787892137932815,
+  "recollect_rate": 0.0,
+  "weighted_cost": 74
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em_mnar",
+  "recall": 0.9469988592606025,
+  "fpr": 0.13973054836132537,
+  "recollect_rate": 0.0,
+  "weighted_cost": 74
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9877597352203554,
+  "fpr": 0.07187779052675725,
+  "recollect_rate": 0.1225,
+  "weighted_cost": 51.5
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "strict_complete",
+  "recall": 0.5349655033996886,
+  "fpr": 0.04320199022752271,
+  "recollect_rate": 0.0,
+  "weighted_cost": 354.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "optimistic_missing",
+  "recall": 0.8177929422602109,
+  "fpr": 0.05203778772716796,
+  "recollect_rate": 0.0,
+  "weighted_cost": 148
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "pessimistic_missing",
+  "recall": 0.9930664746892303,
+  "fpr": 0.43157703240875983,
+  "recollect_rate": 0.0,
+  "weighted_cost": 113.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_oracle",
+  "recall": 0.94339473114771,
+  "fpr": 0.19869923132384842,
+  "recollect_rate": 0.0,
+  "weighted_cost": 92
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em",
+  "recall": 0.9350818954921127,
+  "fpr": 0.17795887115714695,
+  "recollect_rate": 0.0,
+  "weighted_cost": 92.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em_mnar",
+  "recall": 0.9511346345102325,
+  "fpr": 0.2258919214103721,
+  "recollect_rate": 0.0,
+  "weighted_cost": 92.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9877597352203554,
+  "fpr": 0.06643486929436233,
+  "recollect_rate": 0.1955,
+  "weighted_cost": 64.7
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "strict_complete",
+  "recall": 0.48971255974829114,
+  "fpr": 0.03768498910733116,
+  "recollect_rate": 0.0,
+  "weighted_cost": 386.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "optimistic_missing",
+  "recall": 0.7454936379404343,
+  "fpr": 0.045711070007786125,
+  "recollect_rate": 0.0,
+  "weighted_cost": 199.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "pessimistic_missing",
+  "recall": 0.9971714142928536,
+  "fpr": 0.533696312849396,
+  "recollect_rate": 0.0,
+  "weighted_cost": 136.6
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_oracle",
+  "recall": 0.9609771600559702,
+  "fpr": 0.33564826667853465,
+  "recollect_rate": 0.0,
+  "weighted_cost": 113.6
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em",
+  "recall": 0.9609771600559702,
+  "fpr": 0.33564826667853465,
+  "recollect_rate": 0.0,
+  "weighted_cost": 113.6
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em_mnar",
+  "recall": 0.9660305635311814,
+  "fpr": 0.3565354191934796,
+  "recollect_rate": 0.0,
+  "weighted_cost": 114.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9932831145402908,
+  "fpr": 0.057767323351799335,
+  "recollect_rate": 0.309,
+  "weighted_cost": 81.2
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "strict_complete",
+  "recall": 0.3221016723340559,
+  "fpr": 0.028954470603981694,
+  "recollect_rate": 0.0,
+  "weighted_cost": 509.2
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "optimistic_missing",
+  "recall": 0.711425102695353,
+  "fpr": 0.03767749542171956,
+  "recollect_rate": 0.0,
+  "weighted_cost": 223.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "pessimistic_missing",
+  "recall": 0.9971714142928536,
+  "fpr": 0.6713033483399484,
+  "recollect_rate": 0.0,
+  "weighted_cost": 171
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_oracle",
+  "recall": 0.9353057981627134,
+  "fpr": 0.2016141479988148,
+  "recollect_rate": 0.0,
+  "weighted_cost": 98.6
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em",
+  "recall": 0.9165143065696615,
+  "fpr": 0.13312031876624958,
+  "recollect_rate": 0.0,
+  "weighted_cost": 95.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em_mnar",
+  "recall": 0.9433690025363907,
+  "fpr": 0.2282708044632276,
+  "recollect_rate": 0.0,
+  "weighted_cost": 99.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9847343777768716,
+  "fpr": 0.08874621084628667,
+  "recollect_rate": 0.2075,
+  "weighted_cost": 74.7
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "strict_complete",
+  "recall": 0.3017804908508636,
+  "fpr": 0.028954470603981694,
+  "recollect_rate": 0.0,
+  "weighted_cost": 524.2
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "optimistic_missing",
+  "recall": 0.6696200692352015,
+  "fpr": 0.036905294649518784,
+  "recollect_rate": 0.0,
+  "weighted_cost": 254.2
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "pessimistic_missing",
+  "recall": 0.9971714142928536,
+  "fpr": 0.6964479445948698,
+  "recollect_rate": 0.0,
+  "weighted_cost": 177.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_oracle",
+  "recall": 0.9407487629548271,
+  "fpr": 0.2798975808036132,
+  "recollect_rate": 0.0,
+  "weighted_cost": 114.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em",
+  "recall": 0.9233757110780874,
+  "fpr": 0.21777153513816966,
+  "recollect_rate": 0.0,
+  "weighted_cost": 111.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em_mnar",
+  "recall": 0.9475047777860207,
+  "fpr": 0.30337828957195445,
+  "recollect_rate": 0.0,
+  "weighted_cost": 115.4
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9860415673193552,
+  "fpr": 0.08255649171539108,
+  "recollect_rate": 0.27,
+  "weighted_cost": 84.6
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "strict_complete",
+  "recall": 0.27416222879534724,
+  "fpr": 0.024209670255990915,
+  "recollect_rate": 0.0,
+  "weighted_cost": 543
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "optimistic_missing",
+  "recall": 0.6149163171398214,
+  "fpr": 0.031350777702337726,
+  "recollect_rate": 0.0,
+  "weighted_cost": 292.8
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "pessimistic_missing",
+  "recall": 0.9971714142928536,
+  "fpr": 0.74480102266921,
+  "recollect_rate": 0.0,
+  "weighted_cost": 189.6
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_oracle",
+  "recall": 0.9518477742823186,
+  "fpr": 0.40176909769385055,
+  "recollect_rate": 0.0,
+  "weighted_cost": 137.2
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em",
+  "recall": 0.9424288323902804,
+  "fpr": 0.3490784046764318,
+  "recollect_rate": 0.0,
+  "weighted_cost": 131
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em_mnar",
+  "recall": 0.9638891115407731,
+  "fpr": 0.4324009519886213,
+  "recollect_rate": 0.0,
+  "weighted_cost": 136
+ },
+ {
+  "mnar": 1.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9903277221142982,
+  "fpr": 0.07228697136065829,
+  "recollect_rate": 0.367,
+  "weighted_cost": 98.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "strict_complete",
+  "recall": 0.5784291892536795,
+  "fpr": 0.06384264243178861,
+  "recollect_rate": 0.0,
+  "weighted_cost": 328
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "optimistic_missing",
+  "recall": 0.8705878926588783,
+  "fpr": 0.06951460518865175,
+  "recollect_rate": 0.0,
+  "weighted_cost": 113.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "pessimistic_missing",
+  "recall": 0.9890492124329686,
+  "fpr": 0.163156955221613,
+  "recollect_rate": 0.0,
+  "weighted_cost": 49
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_oracle",
+  "recall": 0.9270009787885649,
+  "fpr": 0.0822887573968121,
+  "recollect_rate": 0.0,
+  "weighted_cost": 74.6
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em",
+  "recall": 0.9202972166449921,
+  "fpr": 0.07340310591594906,
+  "recollect_rate": 0.0,
+  "weighted_cost": 77.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em_mnar",
+  "recall": 0.9890492124329686,
+  "fpr": 0.15191413983838237,
+  "recollect_rate": 0.0,
+  "weighted_cost": 46.2
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.0,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9890492124329686,
+  "fpr": 0.07183447846496867,
+  "recollect_rate": 0.08199999999999999,
+  "weighted_cost": 42.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "strict_complete",
+  "recall": 0.5420494082557712,
+  "fpr": 0.06148852428819678,
+  "recollect_rate": 0.0,
+  "weighted_cost": 354.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "optimistic_missing",
+  "recall": 0.8206606573388417,
+  "fpr": 0.06638828627285914,
+  "recollect_rate": 0.0,
+  "weighted_cost": 149.6
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "pessimistic_missing",
+  "recall": 0.9890492124329686,
+  "fpr": 0.24617335448214847,
+  "recollect_rate": 0.0,
+  "weighted_cost": 70
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_oracle",
+  "recall": 0.9325551937545071,
+  "fpr": 0.17237754916820572,
+  "recollect_rate": 0.0,
+  "weighted_cost": 93.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em",
+  "recall": 0.9272698713272464,
+  "fpr": 0.16425525646596864,
+  "recollect_rate": 0.0,
+  "weighted_cost": 95.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em_mnar",
+  "recall": 0.9863804248755279,
+  "fpr": 0.22388347213906293,
+  "recollect_rate": 0.0,
+  "weighted_cost": 66.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.1,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9890492124329686,
+  "fpr": 0.0679359587769753,
+  "recollect_rate": 0.1575,
+  "weighted_cost": 56.5
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "strict_complete",
+  "recall": 0.49679646460437377,
+  "fpr": 0.053550990163070356,
+  "recollect_rate": 0.0,
+  "weighted_cost": 385.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "optimistic_missing",
+  "recall": 0.7483613530190653,
+  "fpr": 0.058450752147732724,
+  "recollect_rate": 0.0,
+  "weighted_cost": 200.6
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "pessimistic_missing",
+  "recall": 0.994572591752904,
+  "fpr": 0.3734381829438884,
+  "recollect_rate": 0.0,
+  "weighted_cost": 98.2
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_oracle",
+  "recall": 0.9530053377413982,
+  "fpr": 0.3123555146697812,
+  "recollect_rate": 0.0,
+  "weighted_cost": 113.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em",
+  "recall": 0.9516260273965707,
+  "fpr": 0.3083575122202911,
+  "recollect_rate": 0.0,
+  "weighted_cost": 113.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em_mnar",
+  "recall": 0.994572591752904,
+  "fpr": 0.3582891828462108,
+  "recollect_rate": 0.0,
+  "weighted_cost": 94.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.05,
+  "shared_outage_rate": 0.25,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.994572591752904,
+  "fpr": 0.05999842465184887,
+  "recollect_rate": 0.274,
+  "weighted_cost": 73.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "strict_complete",
+  "recall": 0.17117843547776465,
+  "fpr": 0.044011706826712994,
+  "recollect_rate": 0.0,
+  "weighted_cost": 625
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "optimistic_missing",
+  "recall": 0.5284596747384726,
+  "fpr": 0.05439190587075979,
+  "recollect_rate": 0.0,
+  "weighted_cost": 362.6
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "pessimistic_missing",
+  "recall": 0.9971714142928536,
+  "fpr": 0.37246043399096895,
+  "recollect_rate": 0.0,
+  "weighted_cost": 95.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_oracle",
+  "recall": 0.869754727833637,
+  "fpr": 0.11092704186905712,
+  "recollect_rate": 0.0,
+  "weighted_cost": 123.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em",
+  "recall": 0.8513814774186418,
+  "fpr": 0.08061619925749915,
+  "recollect_rate": 0.0,
+  "weighted_cost": 130.2
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em_mnar",
+  "recall": 0.9770491603308513,
+  "fpr": 0.2362307119249951,
+  "recollect_rate": 0.0,
+  "weighted_cost": 76.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.0,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9971714142928536,
+  "fpr": 0.0438539246322045,
+  "recollect_rate": 0.254,
+  "weighted_cost": 63.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "strict_complete",
+  "recall": 0.16026893306707046,
+  "fpr": 0.04320199022752271,
+  "recollect_rate": 0.0,
+  "weighted_cost": 632.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "optimistic_missing",
+  "recall": 0.49711774067075765,
+  "fpr": 0.05203778772716796,
+  "recollect_rate": 0.0,
+  "weighted_cost": 385
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "pessimistic_missing",
+  "recall": 0.9971714142928536,
+  "fpr": 0.43157703240875983,
+  "recollect_rate": 0.0,
+  "weighted_cost": 110.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_oracle",
+  "recall": 0.8860195176890833,
+  "fpr": 0.19869923132384842,
+  "recollect_rate": 0.0,
+  "weighted_cost": 134
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em",
+  "recall": 0.86886577946921,
+  "fpr": 0.17069614903531793,
+  "recollect_rate": 0.0,
+  "weighted_cost": 140
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em_mnar",
+  "recall": 0.9783563498733351,
+  "fpr": 0.3112883430525042,
+  "recollect_rate": 0.0,
+  "weighted_cost": 94.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.1,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9971714142928536,
+  "fpr": 0.03922071999899986,
+  "recollect_rate": 0.3125,
+  "weighted_cost": 74.3
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "strict_complete",
+  "recall": 0.14389289303779584,
+  "fpr": 0.03768498910733116,
+  "recollect_rate": 0.0,
+  "weighted_cost": 643.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "optimistic_missing",
+  "recall": 0.4532441073641878,
+  "fpr": 0.045711070007786125,
+  "recollect_rate": 0.0,
+  "weighted_cost": 415.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "pessimistic_missing",
+  "recall": 0.9985507246376811,
+  "fpr": 0.533696312849396,
+  "recollect_rate": 0.0,
+  "weighted_cost": 135.6
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_oracle",
+  "recall": 0.9134945690458494,
+  "fpr": 0.33564826667853465,
+  "recollect_rate": 0.0,
+  "weighted_cost": 148.6
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em",
+  "recall": 0.8991385808871158,
+  "fpr": 0.31081251529343973,
+  "recollect_rate": 0.0,
+  "weighted_cost": 153.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em_mnar",
+  "recall": 0.9853290045555892,
+  "fpr": 0.4316335927873673,
+  "recollect_rate": 0.0,
+  "weighted_cost": 119.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.15,
+  "shared_outage_rate": 0.25,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9985507246376811,
+  "fpr": 0.034522502672512265,
+  "recollect_rate": 0.40549999999999997,
+  "weighted_cost": 90.7
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "strict_complete",
+  "recall": 0.006360593017694883,
+  "fpr": 0.028954470603981694,
+  "recollect_rate": 0.0,
+  "weighted_cost": 743.2
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "optimistic_missing",
+  "recall": 0.046172727661831246,
+  "fpr": 0.03767749542171956,
+  "recollect_rate": 0.0,
+  "weighted_cost": 716.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "pessimistic_missing",
+  "recall": 1.0,
+  "fpr": 0.6713033483399484,
+  "recollect_rate": 0.0,
+  "weighted_cost": 169
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_oracle",
+  "recall": 0.6341436008900115,
+  "fpr": 0.2016141479988148,
+  "recollect_rate": 0.0,
+  "weighted_cost": 322.6
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em",
+  "recall": 0.03981213464413636,
+  "fpr": 0.012758768295156318,
+  "recollect_rate": 0.0,
+  "weighted_cost": 715.2
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "probability_em_mnar",
+  "recall": 0.986443127073479,
+  "fpr": 0.14791664165086685,
+  "recollect_rate": 0.0,
+  "weighted_cost": 47.2
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.0,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.986443127073479,
+  "fpr": 0.13515787335571053,
+  "recollect_rate": 0.0225,
+  "weighted_cost": 48.5
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "strict_complete",
+  "recall": 0.006360593017694883,
+  "fpr": 0.028954470603981694,
+  "recollect_rate": 0.0,
+  "weighted_cost": 743.2
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "optimistic_missing",
+  "recall": 0.04070619004325081,
+  "fpr": 0.036905294649518784,
+  "recollect_rate": 0.0,
+  "weighted_cost": 720.2
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "pessimistic_missing",
+  "recall": 1.0,
+  "fpr": 0.6964479445948698,
+  "recollect_rate": 0.0,
+  "weighted_cost": 175.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_oracle",
+  "recall": 0.6662136542665102,
+  "fpr": 0.2798975808036132,
+  "recollect_rate": 0.0,
+  "weighted_cost": 318.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em",
+  "recall": 0.0014492753623188406,
+  "fpr": 0.0040357434774184525,
+  "recollect_rate": 0.0,
+  "weighted_cost": 741
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "probability_em_mnar",
+  "recall": 0.9878224374183067,
+  "fpr": 0.23247164622100483,
+  "recollect_rate": 0.0,
+  "weighted_cost": 67.6
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.1,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.9878224374183067,
+  "fpr": 0.1249999487157639,
+  "recollect_rate": 0.1025,
+  "weighted_cost": 60.9
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "strict_complete",
+  "recall": 0.0050534034752112225,
+  "fpr": 0.024209670255990915,
+  "recollect_rate": 0.0,
+  "weighted_cost": 743
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "optimistic_missing",
+  "recall": 0.03529406089714385,
+  "fpr": 0.031350777702337726,
+  "recollect_rate": 0.0,
+  "weighted_cost": 722.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "pessimistic_missing",
+  "recall": 1.0,
+  "fpr": 0.74480102266921,
+  "recollect_rate": 0.0,
+  "weighted_cost": 187.6
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_oracle",
+  "recall": 0.7233229213003214,
+  "fpr": 0.40176909769385055,
+  "recollect_rate": 0.0,
+  "weighted_cost": 307.2
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em",
+  "recall": 0.0,
+  "fpr": 0.00326354270521768,
+  "recollect_rate": 0.0,
+  "weighted_cost": 741.8
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "probability_em_mnar",
+  "recall": 0.990436816503274,
+  "fpr": 0.3665011992908977,
+  "recollect_rate": 0.0,
+  "weighted_cost": 99.4
+ },
+ {
+  "mnar": 3.0,
+  "missing_rate": 0.3,
+  "shared_outage_rate": 0.25,
+  "rule": "em_mnar_with_recollect",
+  "recall": 0.990436816503274,
+  "fpr": 0.11170121915310616,
+  "recollect_rate": 0.2255,
+  "weighted_cost": 80.1
+ }
+]

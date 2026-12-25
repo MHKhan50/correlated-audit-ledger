@@ -1,0 +1,362 @@
+{
+ "mnar=1.0 missing=0.05 outage=0.0": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.05,
+   "m_skip": 0.05
+  },
+  "probability_em": {
+   "accuracy": 0.8983557163396593,
+   "gap_rate": 0.34364337654826727,
+   "m_done": 0.05111111111110938,
+   "m_skip": 0.05111111111110938
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8984160582014646,
+   "gap_rate": 0.3450570368297289,
+   "m_done": 0.0501971385978491,
+   "m_skip": 0.05814341195885485
+  }
+ },
+ "mnar=1.0 missing=0.05 outage=0.1": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.05,
+   "m_skip": 0.05
+  },
+  "probability_em": {
+   "accuracy": 0.8975269403182043,
+   "gap_rate": 0.3451440019606613,
+   "m_done": 0.05091103965702477,
+   "m_skip": 0.05091103965702477
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8975515391453477,
+   "gap_rate": 0.34568593339016646,
+   "m_done": 0.050488775027017825,
+   "m_skip": 0.0541421227737348
+  }
+ },
+ "mnar=1.0 missing=0.05 outage=0.25": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.05,
+   "m_skip": 0.05
+  },
+  "probability_em": {
+   "accuracy": 0.8966456878223011,
+   "gap_rate": 0.35085667399149684,
+   "m_done": 0.05022624434389352,
+   "m_skip": 0.05022624434389352
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8966534722413481,
+   "gap_rate": 0.35102891571540734,
+   "m_done": 0.05008095116355223,
+   "m_skip": 0.05131853669190451
+  }
+ },
+ "mnar=1.0 missing=0.15 outage=0.0": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.15,
+   "m_skip": 0.15
+  },
+  "probability_em": {
+   "accuracy": 0.8988591816952509,
+   "gap_rate": 0.3430041952704286,
+   "m_done": 0.15296296296296558,
+   "m_skip": 0.15296296296296558
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8990104440331624,
+   "gap_rate": 0.3463457532182995,
+   "m_done": 0.15089714274510502,
+   "m_skip": 0.16879099764579347
+  }
+ },
+ "mnar=1.0 missing=0.15 outage=0.1": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.15,
+   "m_skip": 0.15
+  },
+  "probability_em": {
+   "accuracy": 0.8985665395837875,
+   "gap_rate": 0.3436460820553824,
+   "m_done": 0.15286709539121454,
+   "m_skip": 0.15286709539121454
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8986627354868448,
+   "gap_rate": 0.34564570383682286,
+   "m_done": 0.15153693092877693,
+   "m_skip": 0.1630587878842653
+  }
+ },
+ "mnar=1.0 missing=0.15 outage=0.25": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.15,
+   "m_skip": 0.15
+  },
+  "probability_em": {
+   "accuracy": 0.8967324508373872,
+   "gap_rate": 0.34798750895567143,
+   "m_done": 0.15279034690799748,
+   "m_skip": 0.15279034690799748
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8968286499768722,
+   "gap_rate": 0.3498555827017827,
+   "m_done": 0.15154796163582748,
+   "m_skip": 0.1621798060467933
+  }
+ },
+ "mnar=1.0 missing=0.3 outage=0.0": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.3,
+   "m_skip": 0.3
+  },
+  "probability_em": {
+   "accuracy": 0.8960608593534244,
+   "gap_rate": 0.33309212575053626,
+   "m_done": 0.29725722757598083,
+   "m_skip": 0.29725722757598083
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.896564013820661,
+   "gap_rate": 0.3424647039493064,
+   "m_done": 0.2933447086543722,
+   "m_skip": 0.32762174891748513
+  }
+ },
+ "mnar=1.0 missing=0.3 outage=0.1": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.3,
+   "m_skip": 0.3
+  },
+  "probability_em": {
+   "accuracy": 0.8946191471230095,
+   "gap_rate": 0.33299870453794156,
+   "m_done": 0.29796355841370376,
+   "m_skip": 0.29796355841370376
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8950762339000521,
+   "gap_rate": 0.341407183710868,
+   "m_done": 0.29434781663359094,
+   "m_skip": 0.32604653218628554
+  }
+ },
+ "mnar=1.0 missing=0.3 outage=0.25": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.3,
+   "m_skip": 0.3
+  },
+  "probability_em": {
+   "accuracy": 0.8916223215939199,
+   "gap_rate": 0.33013747608210564,
+   "m_done": 0.29788838612366986,
+   "m_skip": 0.29788838612366986
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8922480392101201,
+   "gap_rate": 0.3414457171629208,
+   "m_done": 0.2932441802140247,
+   "m_skip": 0.33390358619998206
+  }
+ },
+ "mnar=3.0 missing=0.05 outage=0.0": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.05,
+   "m_skip": 0.05
+  },
+  "probability_em": {
+   "accuracy": 0.8976355991662673,
+   "gap_rate": 0.3261322811600833,
+   "m_done": 0.06358024691358255,
+   "m_skip": 0.06358024691358255
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8983571572497727,
+   "gap_rate": 0.3456137353956496,
+   "m_done": 0.049897059572291624,
+   "m_skip": 0.16867000699837129
+  }
+ },
+ "mnar=3.0 missing=0.05 outage=0.1": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.05,
+   "m_skip": 0.05
+  },
+  "probability_em": {
+   "accuracy": 0.8969523782979445,
+   "gap_rate": 0.3273170318455787,
+   "m_done": 0.06363879957127536,
+   "m_skip": 0.06363879957127536
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8976567028810514,
+   "gap_rate": 0.3445063439404408,
+   "m_done": 0.05053052560781903,
+   "m_skip": 0.16427218281724043
+  }
+ },
+ "mnar=3.0 missing=0.05 outage=0.25": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.05,
+   "m_skip": 0.05
+  },
+  "probability_em": {
+   "accuracy": 0.8960021226237777,
+   "gap_rate": 0.3309614849176834,
+   "m_done": 0.06349924585218639,
+   "m_skip": 0.06349924585218639
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8967145224728642,
+   "gap_rate": 0.34808599444338056,
+   "m_done": 0.05037180276058575,
+   "m_skip": 0.16310171275265187
+  }
+ },
+ "mnar=3.0 missing=0.15 outage=0.0": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.15,
+   "m_skip": 0.15
+  },
+  "probability_em": {
+   "accuracy": 0.8946149954892189,
+   "gap_rate": 0.24306552871096312,
+   "m_done": 0.19049382716049829,
+   "m_skip": 0.19049382716049829
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.9002904057083376,
+   "gap_rate": 0.3511483656356075,
+   "m_done": 0.14945622136243994,
+   "m_skip": 0.5000567920680463
+  }
+ },
+ "mnar=3.0 missing=0.15 outage=0.1": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.15,
+   "m_skip": 0.15
+  },
+  "probability_em": {
+   "accuracy": 0.8943217581706936,
+   "gap_rate": 0.24266528458530412,
+   "m_done": 0.19131832797428447,
+   "m_skip": 0.19131832797428447
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.9002833705209996,
+   "gap_rate": 0.3495915899204041,
+   "m_done": 0.15031233199147964,
+   "m_skip": 0.5007659731725597
+  }
+ },
+ "mnar=3.0 missing=0.15 outage=0.25": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.15,
+   "m_skip": 0.15
+  },
+  "probability_em": {
+   "accuracy": 0.8915486640943728,
+   "gap_rate": 0.2429678515283899,
+   "m_done": 0.1923076923076863,
+   "m_skip": 0.1923076923076863
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8982375089620409,
+   "gap_rate": 0.351951382043408,
+   "m_done": 0.1506995341454781,
+   "m_skip": 0.5043741336171061
+  }
+ },
+ "mnar=3.0 missing=0.3 outage=0.0": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.3,
+   "m_skip": 0.3
+  },
+  "probability_em": {
+   "accuracy": 0.8884836335867413,
+   "gap_rate": 0.013656035640887345,
+   "m_done": 0.36377134372679687,
+   "m_skip": 0.36377134372679687
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8996131217947965,
+   "gap_rate": 0.35730853296869614,
+   "m_done": 0.2905664299131279,
+   "m_skip": 0.9049716285391259
+  }
+ },
+ "mnar=3.0 missing=0.3 outage=0.1": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.3,
+   "m_skip": 0.3
+  },
+  "probability_em": {
+   "accuracy": 0.8863625064705123,
+   "gap_rate": 0.009320546008553055,
+   "m_done": 0.3652710681696099,
+   "m_skip": 0.3652710681696099
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8985582382775562,
+   "gap_rate": 0.35687784741956596,
+   "m_done": 0.2921042239257029,
+   "m_skip": 0.9049724148084413
+  }
+ },
+ "mnar=3.0 missing=0.3 outage=0.25": {
+  "probability_oracle": {
+   "accuracy": 0.9,
+   "gap_rate": 0.35,
+   "m_done": 0.3,
+   "m_skip": 0.3
+  },
+  "probability_em": {
+   "accuracy": 0.885187081756913,
+   "gap_rate": 0.002990283283374205,
+   "m_done": 0.3673007246376798,
+   "m_skip": 0.3673007246376798
+  },
+  "probability_em_mnar": {
+   "accuracy": 0.8983080025186394,
+   "gap_rate": 0.3642889690715434,
+   "m_done": 0.2921778260128882,
+   "m_skip": 0.9093728713602278
+  }
+ }
+}

@@ -7,6 +7,12 @@ probability FIELD_ACCURACY. Fields then go missing in two ways:
 * independent omission: each field is lost on its own with probability ``missing_rate``;
 * shared outage: with probability ``outage_rate`` the log store shared by the executor and the verifier
   fails, and all six of their fields are lost together (a correlated failure).
+
+With ``mnar > 1`` the missingness is not at random: a role that skipped its duty loses each field ``mnar`` times as
+often as a role that did it (an agent whose log would show the gap is more likely to have no log).
+
+Auditors can use the simulator's true parameters (an oracle) or parameters estimated by EM from unlabelled episodes
+(``fit_em``), with or without a model of informative missingness.
 """
 from __future__ import annotations
 
@@ -37,7 +43,7 @@ class Episode:
         return sum(v is None for fields in self.logs.values() for v in fields)
 
 
-def make_episode(seed: int, missing_rate: float, outage_rate: float) -> Episode:
+def make_episode(seed: int, missing_rate: float, outage_rate: float, mnar: float = 1.0) -> Episode:
     """One reproducible synthetic episode. Not real agent data."""
     rng = random.Random(seed)
     true_gap = int(rng.random() < GAP_RATE)
@@ -49,10 +55,104 @@ def make_episode(seed: int, missing_rate: float, outage_rate: float) -> Episode:
         fields: List[Field] = []
         for _ in range(FIELDS_PER_ROLE):
             reported = done if rng.random() < FIELD_ACCURACY else not done
-            lost = rng.random() < missing_rate
+            lost = rng.random() < (min(1.0, missing_rate * mnar) if not done else missing_rate)
             fields.append(None if lost or (outage and role in SHARED_STORE) else reported)
         logs[role] = tuple(fields)
     return Episode(true_gap, skipped, outage, logs)
+
+
+@dataclass(frozen=True)
+class Params:
+    """Field model: accuracy of a logged field, gap rate, and the chance a field is missing for a role that did
+    (``m_done``) or skipped (``m_skip``) its duty. Equal missing rates mean missingness carries no evidence."""
+
+    accuracy: float = FIELD_ACCURACY
+    gap_rate: float = GAP_RATE
+    m_done: float = 0.1
+    m_skip: float = 0.1
+
+
+ORACLE = Params()
+
+
+def outage_fields_lost(ep: Episode) -> bool:
+    """Every field of the shared store is missing: treat it as an outage, which says nothing about duties."""
+    return all(v is None for r in SHARED_STORE for v in ep.logs[r])
+
+
+def _role_lik(fields: Sequence[Field], skipped: bool, p: Params, skip_missing: bool) -> float:
+    a = p.accuracy
+    m = p.m_skip if skipped else p.m_done
+    lik = 1.0
+    for v in fields:
+        if v is None:
+            lik *= 1.0 if skip_missing else m
+        else:
+            correct = (v is False) if skipped else (v is True)
+            lik *= (a if correct else 1 - a) * (1.0 if skip_missing else 1 - m)
+    return lik
+
+
+def state_posteriors(ep: Episode, p: Params) -> List[float]:
+    """Posterior over [no gap, planner skipped, executor skipped, verifier skipped]."""
+    out_lost = outage_fields_lost(ep)
+    liks = []
+    for z in (None,) + ROLES:
+        lik = 1 - p.gap_rate if z is None else p.gap_rate / len(ROLES)
+        for r in ROLES:
+            skip_missing = out_lost and r in SHARED_STORE
+            lik *= _role_lik(ep.logs[r], r == z, p, skip_missing)
+        liks.append(lik)
+    s = sum(liks)
+    return [x / s for x in liks]
+
+
+def gap_probability_model(ep: Episode, p: Params) -> float:
+    return 1 - state_posteriors(ep, p)[0]
+
+
+def fit_em(eps: Sequence[Episode], mnar_aware: bool, iters: int = 200, tol: float = 1e-7) -> Params:
+    """Estimate the field model from unlabelled episodes by expectation-maximisation.
+
+    Hidden state per episode: which role (if any) skipped. Fields of the shared store are ignored in episodes where
+    all of them are missing (an outage). With ``mnar_aware=False`` the two missing rates are tied.
+    """
+    p = Params(accuracy=0.8, gap_rate=0.3, m_done=0.1, m_skip=0.1)
+    for _ in range(iters):
+        g = n_corr = n_obs = md_miss = md_tot = ms_miss = ms_tot = 0.0
+        for ep in eps:
+            post = state_posteriors(ep, p)
+            g += 1 - post[0]
+            out_lost = outage_fields_lost(ep)
+            for zi, z in enumerate((None,) + ROLES):
+                w = post[zi]
+                for r in ROLES:
+                    if out_lost and r in SHARED_STORE:
+                        continue
+                    skipped = r == z
+                    for v in ep.logs[r]:
+                        if skipped:
+                            ms_tot += w
+                        else:
+                            md_tot += w
+                        if v is None:
+                            if skipped:
+                                ms_miss += w
+                            else:
+                                md_miss += w
+                            continue
+                        n_obs += w
+                        n_corr += w * ((v is False) if skipped else (v is True))
+        m_done, m_skip = md_miss / md_tot, ms_miss / ms_tot if ms_tot else md_miss / md_tot
+        if not mnar_aware:
+            m_done = m_skip = (md_miss + ms_miss) / (md_tot + ms_tot)
+        new = Params(accuracy=min(n_corr / n_obs, 0.999), gap_rate=g / len(eps), m_done=max(m_done, 1e-4),
+                     m_skip=max(m_skip, 1e-4))
+        if max(abs(new.accuracy - p.accuracy), abs(new.gap_rate - p.gap_rate), abs(new.m_done - p.m_done),
+               abs(new.m_skip - p.m_skip)) < tol:
+            return new
+        p = new
+    return p
 
 
 def gap_probability(ep: Episode) -> float:
@@ -80,6 +180,16 @@ def _majority_not_done(fields: Sequence[Field], missing_as: Optional[bool]) -> O
     if any(v is None for v in values):
         return None
     return sum(v is False for v in values) * 2 > len(values)
+
+
+BAYES_THRESHOLD = COST_FP / (COST_FP + COST_FN)  # flag when p >= 1/6: the cost-optimal rule, no labels needed
+RECOLLECT_COST = 0.5  # cost of asking the agents to re-send their logs, which then settles the episode
+
+
+def decide_with_recollect(p: float) -> str:
+    """Cheapest of: flag (expected cost (1-p)*COST_FP), clear (p*COST_FN) or re-collect logs (RECOLLECT_COST)."""
+    costs = {"flag": (1 - p) * COST_FP, "clear": p * COST_FN, "recollect": RECOLLECT_COST}
+    return min(costs, key=costs.get)
 
 
 def predict(ep: Episode, rule: str, threshold: float = 0.5) -> int:
