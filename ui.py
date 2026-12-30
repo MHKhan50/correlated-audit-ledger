@@ -458,7 +458,7 @@ def main(argv=None):
         for script in ("run_experiment.py", "make_chart.py"):
             print(f"running {script} ...", flush=True)
             r = subprocess.run(
-                [sys.executable, script], cwd=work, capture_output=True, text=True
+                [sys.executable, script], cwd=work, capture_output=True, text=True, check=False
             )
             print(r.stdout[-4000:] + r.stderr[-2000:])
             if r.returncode:
