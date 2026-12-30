@@ -11,6 +11,14 @@ This is a synthetic benchmark in Python (3.10+, standard library only; matplotli
 language model and uses no real logs. Its purpose is to test audit *methods* under controlled kinds of missing
 evidence.
 
+## Easy start (no terminal needed)
+
+1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
+2. On a Mac, double-click **`start.command`** (the first time, right-click → Open, because it was downloaded).
+   On Windows or Linux, run `python ui.py`.
+3. A page opens in your browser. Press **Run** to repeat the whole study; its tables and charts appear on the
+   page. It runs in a fresh copy, so the published `outputs/` are never changed.
+
 ## Key findings
 
 1. **When missing logs hide the gap, the usual statistical assumption fails badly.** Suppose an agent that skipped
