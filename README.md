@@ -117,6 +117,11 @@ false alarms](https://masmatixinnovations.co.uk/insights/correlated-audit-ledger
 - v0.2.0: rebuilt the simulator with three agent roles, per-field logs and shared outages that remove two agents
   together; five test seeds with ranges.
 
+## Datasets, models and demos
+
+- Audit logs (Kaggle): <https://www.kaggle.com/datasets/muzammalhussain11/multi-agent-audit-logs-with-missing-evidence>
+- Audit logs (Hugging Face): <https://huggingface.co/datasets/MHkhan50/correlated-audit-ledger>
+
 ## License
 
 Code: MIT. Synthetic data and figures: CC BY 4.0. See `LICENSE` and `CITATION.cff`.
