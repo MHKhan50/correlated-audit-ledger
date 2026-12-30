@@ -1,0 +1,6 @@
+[
+  {"name": "refund approval", "trigger": {"action": "refund"}, "requires": {"action": "approve", "agent": "approver"},
+   "within": 3600, "severity": "high"},
+  {"name": "reply checked before sending", "trigger": {"action": "send"}, "requires": {"action": "review", "agent": "checker"},
+   "within": 600, "severity": "medium"}
+]

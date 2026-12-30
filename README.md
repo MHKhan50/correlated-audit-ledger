@@ -11,6 +11,31 @@ This is a synthetic benchmark in Python (3.10+, standard library only; matplotli
 language model and uses no real logs. Its purpose is to test audit *methods* under controlled kinds of missing
 evidence.
 
+## Auditing real agent logs
+
+The study above measures how well an auditor finds a skipped duty when logs go missing. `ledger_runtime.py` and
+`audit_cli.py` apply it to real logs; the benchmark files and their results are unchanged.
+
+```bash
+python audit_cli.py demo                                        # built-in example
+python audit_cli.py check log.jsonl examples_duties.json --heartbeat 300 [--align planner]
+python audit_cli.py verify log.jsonl --anchor <head hash kept outside the agents' reach>
+python audit_cli.py otel traces.json --out log.jsonl --mask     # OpenTelemetry spans to a hash-chained log
+python audit_cli.py retain log.jsonl --keep-after 1767225600 --out log_2026.jsonl
+```
+
+| Part | What it does |
+|---|---|
+| Ledger | each agent appends events (agent, action, time, case) to a hash chain; edits, removals and reordering are caught |
+| Silent logs | heartbeats show when an agent wrote nothing for longer than expected |
+| Clocks | offsets between agents from messages both logged (send and receive), then events are put on one clock |
+| Duties | a small JSON file: when X happens, Y by agent Z must follow for the same case within a time |
+| Three answers | done, skipped, or cannot tell because the required log was silent, with the probability it was skipped (the study's informative-missingness model) and the cheapest next step: ask for the log again |
+| Import and care | OpenTelemetry spans; masking of emails, phones, NI numbers and CNICs; retention with a seal tying the shorter log to the old one |
+| Outputs | Markdown report (with a note on EU AI Act record-keeping), HTML dashboard, JSON results |
+
+A Roman Urdu guide is in [docs/urdu.md](docs/urdu.md); a `Dockerfile` runs the commands.
+
 ## Easy start (no terminal needed)
 
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
