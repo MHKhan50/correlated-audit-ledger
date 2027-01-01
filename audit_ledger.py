@@ -17,11 +17,12 @@ Auditors can use the simulator's true parameters (an oracle) or parameters estim
 from __future__ import annotations
 
 import random
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Optional
 
-ROLES: Tuple[str, ...] = ("planner", "executor", "verifier")
-SHARED_STORE: Tuple[str, ...] = ("executor", "verifier")
+ROLES: tuple[str, ...] = ("planner", "executor", "verifier")
+SHARED_STORE: tuple[str, ...] = ("executor", "verifier")
 FIELDS_PER_ROLE = 3
 GAP_RATE = 0.35
 FIELD_ACCURACY = 0.9
@@ -35,9 +36,9 @@ Field = Optional[bool]
 @dataclass(frozen=True)
 class Episode:
     true_gap: int
-    skipped_role: Optional[str]
+    skipped_role: str | None
     outage: bool
-    logs: Dict[str, Tuple[Field, ...]]
+    logs: dict[str, tuple[Field, ...]]
 
     def missing_fields(self) -> int:
         return sum(v is None for fields in self.logs.values() for v in fields)
@@ -49,10 +50,10 @@ def make_episode(seed: int, missing_rate: float, outage_rate: float, mnar: float
     true_gap = int(rng.random() < GAP_RATE)
     skipped = rng.choice(ROLES) if true_gap else None
     outage = rng.random() < outage_rate
-    logs: Dict[str, Tuple[Field, ...]] = {}
+    logs: dict[str, tuple[Field, ...]] = {}
     for role in ROLES:
         done = role != skipped
-        fields: List[Field] = []
+        fields: list[Field] = []
         for _ in range(FIELDS_PER_ROLE):
             reported = done if rng.random() < FIELD_ACCURACY else not done
             lost = rng.random() < (min(1.0, missing_rate * mnar) if not done else missing_rate)
@@ -93,7 +94,7 @@ def _role_lik(fields: Sequence[Field], skipped: bool, p: Params, skip_missing: b
     return lik
 
 
-def state_posteriors(ep: Episode, p: Params) -> List[float]:
+def state_posteriors(ep: Episode, p: Params) -> list[float]:
     """Posterior over [no gap, planner skipped, executor skipped, verifier skipped]."""
     out_lost = outage_fields_lost(ep)
     liks = []
@@ -174,7 +175,7 @@ def gap_probability(ep: Episode) -> float:
     return total / (total + no_gap)
 
 
-def _majority_not_done(fields: Sequence[Field], missing_as: Optional[bool]) -> Optional[bool]:
+def _majority_not_done(fields: Sequence[Field], missing_as: bool | None) -> bool | None:
     """True if most of the role's fields say "not done"; None if the rule refuses to judge."""
     values = [missing_as if v is None else v for v in fields]
     if any(v is None for v in values):
@@ -209,7 +210,7 @@ def predict(ep: Episode, rule: str, threshold: float = 0.5) -> int:
     return int(any(v is True for v in verdicts))
 
 
-def metrics(labels: Sequence[int], preds: Sequence[int]) -> Dict[str, float]:
+def metrics(labels: Sequence[int], preds: Sequence[int]) -> dict[str, float]:
     tp = sum(y == 1 and p == 1 for y, p in zip(labels, preds))
     fp = sum(y == 0 and p == 1 for y, p in zip(labels, preds))
     fn = sum(y == 1 and p == 0 for y, p in zip(labels, preds))

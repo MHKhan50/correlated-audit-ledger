@@ -10,10 +10,22 @@ import csv
 import json
 import statistics
 from pathlib import Path
-from typing import Dict, List
 
-from audit_ledger import (BAYES_THRESHOLD, COST_FN, COST_FP, FIELDS_PER_ROLE, ORACLE, RECOLLECT_COST, ROLES,
-                          decide_with_recollect, fit_em, gap_probability_model, make_episode, metrics, predict)
+from audit_ledger import (
+    BAYES_THRESHOLD,
+    COST_FN,
+    COST_FP,
+    FIELDS_PER_ROLE,
+    ORACLE,
+    RECOLLECT_COST,
+    ROLES,
+    decide_with_recollect,
+    fit_em,
+    gap_probability_model,
+    make_episode,
+    metrics,
+    predict,
+)
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
@@ -32,7 +44,7 @@ def episodes(seed: int, n: int, mr: float, orate: float, mnar: float):
     return [make_episode(seed * 100000 + i, mr, orate, mnar) for i in range(n)]
 
 
-def score(rule: str, eps, params: Dict) -> Dict:
+def score(rule: str, eps, params: dict) -> dict:
     labels = [e.true_gap for e in eps]
     if rule in ("strict_complete", "optimistic_missing", "pessimistic_missing"):
         return metrics(labels, [predict(e, rule) for e in eps])
@@ -54,9 +66,9 @@ def score(rule: str, eps, params: Dict) -> Dict:
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    per_seed: List[Dict] = []
-    fitted: Dict[str, Dict] = {}
-    data: List[Dict] = []
+    per_seed: list[dict] = []
+    fitted: dict[str, dict] = {}
+    data: list[dict] = []
     for mnar in MNAR:
         for mr in MISSING_RATES:
             for orate in OUTAGE_RATES:
@@ -91,7 +103,7 @@ def main() -> None:
         w.writerows(data)
     (OUT / "fitted_parameters.json").write_text(json.dumps(fitted, indent=1))
 
-    groups: Dict[tuple, List[Dict]] = {}
+    groups: dict[tuple, list[dict]] = {}
     for r in per_seed:
         groups.setdefault((r["mnar"], r["missing_rate"], r["shared_outage_rate"], RULES.index(r["rule"])), []).append(r)
     summary = []

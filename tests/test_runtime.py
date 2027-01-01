@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import audit_cli  # noqa: E402
-import ledger_runtime as L  # noqa: E402
+import audit_cli
+import ledger_runtime as L
 
 DUTY = L.Duty("refund approval", {"action": "refund"}, {"action": "approve", "agent": "approver"}, 3600)
 

@@ -13,9 +13,9 @@ import json
 import re
 import statistics
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 GENESIS = "0" * 64
 BLUE, YELLOW, GREEN, RED = "#1F5AA6", "#F2B705", "#5BAE5B", "#D62828"
@@ -28,8 +28,8 @@ class Ledger:
     """Append-only, hash-chained events: {agent, action, t, case, ...}. Removing, editing or reordering a record
     breaks the chain; keep the latest head hash somewhere the agents cannot write (an anchor) to catch cut-off tails."""
 
-    def __init__(self, records: Optional[List[dict]] = None):
-        self.records: List[dict] = list(records or [])
+    def __init__(self, records: list[dict] | None = None):
+        self.records: list[dict] = list(records or [])
 
     @property
     def head(self) -> str:
@@ -42,7 +42,7 @@ class Ledger:
         self.records.append(rec)
         return rec
 
-    def verify(self, anchor: Optional[str] = None) -> Tuple[bool, str]:
+    def verify(self, anchor: str | None = None) -> tuple[bool, str]:
         prev = GENESIS
         for i, r in enumerate(self.records):
             if r.get("seq") != i or r.get("prev") != prev or _h(prev, i, r["body"]) != r.get("hash"):
@@ -52,14 +52,14 @@ class Ledger:
             return False, "records missing from the end (head does not match the anchor)"
         return True, "ok"
 
-    def events(self) -> List[dict]:
+    def events(self) -> list[dict]:
         return [r["body"] for r in self.records]
 
     def save(self, path: Path) -> None:
         Path(path).write_text("\n".join(json.dumps(r, sort_keys=True) for r in self.records) + "\n", encoding="utf-8")
 
     @classmethod
-    def load(cls, path: Path) -> "Ledger":
+    def load(cls, path: Path) -> Ledger:
         lines = Path(path).read_text(encoding="utf-8").splitlines()
         return cls([json.loads(x) for x in lines if x.strip()])
 
@@ -71,7 +71,7 @@ def _h(prev: str, seq: int, body: dict) -> str:
 # --------------------------------------------------------------------------- heartbeats and clocks
 
 
-def silences(events: Sequence[dict], every: float, slack: float = 2.0) -> List[dict]:
+def silences(events: Sequence[dict], every: float, slack: float = 2.0) -> list[dict]:
     """Stretches where an agent wrote nothing (no heartbeat, no action) for more than slack x every seconds."""
     by = defaultdict(list)
     for e in events:
@@ -85,7 +85,7 @@ def silences(events: Sequence[dict], every: float, slack: float = 2.0) -> List[d
     return sorted(out, key=lambda x: x["from"])
 
 
-def clock_offsets(events: Sequence[dict], ref: str) -> Dict[str, float]:
+def clock_offsets(events: Sequence[dict], ref: str) -> dict[str, float]:
     """Each agent's clock offset from `ref`, from messages both logged with the same `msg` id ('send' by one,
     'receive' by the other). The median of (receive time - send time) halves the travel delay in both directions,
     so offsets are estimated from pairs in both directions where present."""
@@ -112,7 +112,7 @@ def clock_offsets(events: Sequence[dict], ref: str) -> Dict[str, float]:
     return {k: round(v, 3) for k, v in out.items()}
 
 
-def align(events: Sequence[dict], offsets: Dict[str, float]) -> List[dict]:
+def align(events: Sequence[dict], offsets: dict[str, float]) -> list[dict]:
     return sorted(({**e, "t": e["t"] - offsets.get(e["agent"], 0.0)} for e in events), key=lambda e: e["t"])
 
 
@@ -125,17 +125,17 @@ class Duty:
     seconds (e.g. every refund needs an 'approve' by the approver within an hour)."""
 
     name: str
-    trigger: Dict[str, str]
-    requires: Dict[str, str]
+    trigger: dict[str, str]
+    requires: dict[str, str]
     within: float = 3600.0
     severity: str = "high"
 
     @staticmethod
-    def match(e: dict, pattern: Dict[str, str]) -> bool:
+    def match(e: dict, pattern: dict[str, str]) -> bool:
         return all(str(e.get(k)) == str(v) for k, v in pattern.items())
 
 
-def load_duties(path: Path) -> List[Duty]:
+def load_duties(path: Path) -> list[Duty]:
     return [Duty(**d) for d in json.loads(Path(path).read_text(encoding="utf-8"))]
 
 
@@ -149,8 +149,8 @@ def skip_probability(missing_fraction: float, prior: float = 0.35, m_done: float
     return prior * r / (prior * r + (1 - prior) * f)
 
 
-def check_duties(events: Sequence[dict], duties: Sequence[Duty], heartbeat: Optional[float] = None,
-                 prior: float = 0.35, m_done: float = 0.1, m_skip: float = 0.3) -> List[dict]:
+def check_duties(events: Sequence[dict], duties: Sequence[Duty], heartbeat: float | None = None,
+                 prior: float = 0.35, m_done: float = 0.1, m_skip: float = 0.3) -> list[dict]:
     """For every triggered duty: done, skipped, or unknown (the required agent's log was silent in the window).
     The default m_skip > m_done follows the study's warning that logs tend to go missing exactly when a duty
     was skipped; set them equal if that is not a worry."""
@@ -185,7 +185,7 @@ def check_duties(events: Sequence[dict], duties: Sequence[Duty], heartbeat: Opti
 # --------------------------------------------------------------------------- import, masking, retention
 
 
-def from_otel(doc: dict) -> List[dict]:
+def from_otel(doc: dict) -> list[dict]:
     """OpenTelemetry OTLP/JSON spans to events: agent = service.name, action = span name, case = trace id."""
     out = []
     for rs in doc.get("resourceSpans", []):
@@ -217,7 +217,7 @@ def mask(value):
     return value
 
 
-def retain(ledger: Ledger, keep_after: float) -> Tuple[Ledger, dict]:
+def retain(ledger: Ledger, keep_after: float) -> tuple[Ledger, dict]:
     """A new ledger with events from `keep_after` on, and a seal of what was dropped (count and the head hash at the
     cut), so the shorter log can still be tied to the old one."""
     cut = next((i for i, r in enumerate(ledger.records) if r["body"]["t"] >= keep_after), len(ledger.records))
@@ -271,7 +271,7 @@ def dashboard(results: Sequence[dict], events: Sequence[dict]) -> str:
             f"</h2><svg width='640' height='{50 + 26 * len(agents)}' font-family='sans-serif'>{bars}</svg></body></html>")
 
 
-def demo_events() -> List[dict]:
+def demo_events() -> list[dict]:
     """A small example: two refunds, one approved, one not; the approver's log goes quiet for the second."""
     ev = []
     for t in range(0, 7200, 300):
@@ -285,4 +285,4 @@ def demo_events() -> List[dict]:
     return sorted(ev, key=lambda e: e["t"])
 
 
-__all__ = ["Ledger", "Duty", "check_duties", "silences", "clock_offsets", "from_otel", "mask", "retain", "field"]
+__all__ = ["Duty", "Ledger", "check_duties", "clock_offsets", "field", "from_otel", "mask", "retain", "silences"]

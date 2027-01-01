@@ -6,9 +6,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from audit_ledger import (  # noqa: E402
-    ORACLE, Episode, Params, decide_with_recollect, fit_em, gap_probability, gap_probability_model, make_episode,
-    metrics, predict, state_posteriors)
+from audit_ledger import (
+    ORACLE,
+    Episode,
+    Params,
+    decide_with_recollect,
+    fit_em,
+    gap_probability,
+    gap_probability_model,
+    make_episode,
+    metrics,
+    predict,
+    state_posteriors,
+)
 
 DONE = (True, True, True)
 NOT_DONE = (False, False, False)
