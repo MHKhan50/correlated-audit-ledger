@@ -11,6 +11,13 @@ This is a synthetic benchmark in Python (3.10+, standard library only; matplotli
 language model and uses no real logs. Its purpose is to test audit *methods* under controlled kinds of missing
 evidence.
 
+## Install and run
+
+```bash
+pip install -e .
+python run_experiment.py
+```
+
 ## Auditing real agent logs
 
 The study above measures how well an auditor finds a skipped duty when logs go missing. `ledger_runtime.py` and
